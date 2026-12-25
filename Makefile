@@ -51,8 +51,17 @@ $(TARGET): $(OBJS)
 %.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
+DSKUTIL_DIR = utils/dskutil
+DSKUTIL_SRCS = $(DSKUTIL_DIR)/dskutil.c $(DSKUTIL_DIR)/image.c
+
+dskutil: $(DSKUTIL_SRCS) $(DSKUTIL_DIR)/image.h
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(DSKUTIL_SRCS)
+
+rxutil: dskutil
+	cp dskutil rxutil
+
 clean:
-	rm -f $(OBJS) $(TARGET) pdp11/kd11ea/roms/.gen_rom_header pdp11/kd11ea/roms/rom_images.h.tmp
+	rm -f $(OBJS) $(TARGET) rxutil dskutil pdp11/kd11ea/roms/.gen_rom_header pdp11/kd11ea/roms/rom_images.h.tmp
 
 # ----------------------------------------------------------------
 # WebAssembly target  (requires Emscripten: source emsdk/emsdk_env.sh)
